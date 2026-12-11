@@ -45,7 +45,7 @@ Min SDK : 25 | Target SDK : 37 | Gradle : 9.6.0 | Kotlin | Jetpack Compose
 
 
 ### Android Studio Version : 
-Android Studio Quail 4 | 2026.1.4 Patch 1
+Android Studio Rabbit 3 | 2026.2.3
 
 
 
