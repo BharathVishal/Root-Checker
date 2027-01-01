@@ -2,7 +2,7 @@
 
 
 # Root-Checker
-Display all root related info of an Android Device. Fully implemented in Jetpack compose using Material 3 dynamic theming and also has a separate implementation with xml.
+Display all root related info of an Android Device. Fully implemented in Jetpack compose using Material 3 Expressive dynamic theming and also has a separate implementation with xml.
 
 
 ### Usage:
