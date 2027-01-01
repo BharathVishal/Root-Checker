@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
- Copyright 2018-2025 Bharath Vishal G.
+ Copyright 2018-2027 Bharath Vishal G.
 
  Licensed under the Apache License, Version 2.0 (the "License");
  you may not use this file except in compliance with the License.
@@ -18,6 +18,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="?attr/colorSurface"
     android:clipToPadding="false"
     android:orientation="vertical">
 
@@ -34,15 +35,13 @@
     </com.google.android.material.appbar.AppBarLayout>
 
 
-    <androidx.cardview.widget.CardView xmlns:card_view="http://schemas.android.com/apk/res-auto"
+    <com.google.android.material.card.MaterialCardView
+        style="?attr/materialCardViewFilledStyle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_margin="16dp"
         android:id="@+id/cardviewMain"
-        android:orientation="vertical"
-        card_view:cardCornerRadius="12dp"
-        card_view:cardElevation="1dp"
-        card_view:cardMaxElevation="1dp">
+        app:shapeAppearance="?attr/shapeAppearanceCornerExtraLarge">
 
         <ScrollView
             android:layout_width="match_parent"
@@ -69,7 +68,8 @@
                         android:layout_height="100dp"
                         android:gravity="center"
                         android:padding="5dp"
-                        app:srcCompat="@drawable/root_act" />
+                        app:srcCompat="@drawable/root_act"
+                        app:tint="?attr/colorPrimary" />
                 </LinearLayout>
 
 
@@ -86,7 +86,7 @@
                         android:layout_marginLeft="10dp"
                         android:layout_marginRight="10dp"
                         android:layout_weight="1"
-                        android:fontFamily="sans-serif-condensed"
+                        android:textAppearance="?attr/textAppearanceBodyLarge"
                         android:gravity="center"
                         android:maxLines="1"
                         android:text="Root Checker"
@@ -104,7 +104,7 @@
                     android:layout_marginRight="5dp"
                     android:layout_marginBottom="5dp"
                     android:layout_weight="1"
-                    android:fontFamily="sans-serif-condensed"
+                    android:textAppearance="?attr/textAppearanceBodyLarge"
                     android:gravity="center_horizontal"
                     android:maxLines="2"
                     android:text="This app checks if your device is rooted or not"
@@ -120,12 +120,13 @@
                     android:layout_marginRight="10dp"
                     android:layout_marginBottom="10dp"
                     android:layout_weight="1"
-                    android:fontFamily="sans-serif-condensed"
+                    android:textAppearance="?attr/textAppearanceBodyLarge"
                     android:gravity="center_horizontal"
                     android:maxLines="2"
                     android:text="Your device is not rooted"
-                    android:textColor="#AD1457"
-                    android:textSize="18sp" />
+                    android:textColor="?attr/colorError"
+                    android:textSize="24sp"
+                    android:textStyle="bold" />
 
 
                 <View
@@ -134,7 +135,7 @@
                     android:layout_marginLeft="10dp"
                     android:layout_marginTop="15dp"
                     android:layout_marginRight="10dp"
-                    android:background="@android:color/darker_gray" />
+                    android:background="?attr/colorOutlineVariant" />
 
 
                 <LinearLayout
@@ -151,7 +152,7 @@
                         android:layout_marginLeft="10dp"
                         android:layout_marginRight="10dp"
                         android:layout_weight="1"
-                        android:fontFamily="sans-serif-condensed"
+                        android:textAppearance="?attr/textAppearanceBodyLarge"
                         android:gravity="center_horizontal"
                         android:maxLines="1"
                         android:text="Device Rooted  "
@@ -167,7 +168,7 @@
                         android:layout_marginLeft="10dp"
                         android:layout_marginRight="10dp"
                         android:layout_weight="1"
-                        android:fontFamily="sans-serif-condensed"
+                        android:textAppearance="?attr/textAppearanceBodyLarge"
                         android:gravity="center_horizontal"
                         android:maxLines="1"
                         android:text="" />
@@ -182,7 +183,7 @@
                     android:layout_marginLeft="10dp"
                     android:layout_marginTop="10dp"
                     android:layout_marginRight="10dp"
-                    android:background="@android:color/darker_gray" />
+                    android:background="?attr/colorOutlineVariant" />
 
 
                 <LinearLayout
@@ -199,7 +200,7 @@
                         android:layout_marginLeft="10dp"
                         android:layout_marginRight="10dp"
                         android:layout_weight="1"
-                        android:fontFamily="sans-serif-condensed"
+                        android:textAppearance="?attr/textAppearanceBodyLarge"
                         android:gravity="center_horizontal"
                         android:maxLines="1"
                         android:text="Root Available   "
@@ -215,7 +216,7 @@
                         android:layout_marginLeft="10dp"
                         android:layout_marginRight="10dp"
                         android:layout_weight="1"
-                        android:fontFamily="sans-serif-condensed"
+                        android:textAppearance="?attr/textAppearanceBodyLarge"
                         android:gravity="center_horizontal"
                         android:maxLines="1"
                         android:text=""
@@ -230,7 +231,7 @@
                     android:layout_marginLeft="10dp"
                     android:layout_marginTop="10dp"
                     android:layout_marginRight="10dp"
-                    android:background="@android:color/darker_gray" />
+                    android:background="?attr/colorOutlineVariant" />
 
 
                 <LinearLayout
@@ -247,7 +248,7 @@
                         android:layout_marginLeft="10dp"
                         android:layout_marginRight="10dp"
                         android:layout_weight="1"
-                        android:fontFamily="sans-serif-condensed"
+                        android:textAppearance="?attr/textAppearanceBodyLarge"
                         android:gravity="center_horizontal"
                         android:maxLines="2"
                         android:text="Root Path   "
@@ -263,7 +264,7 @@
                         android:layout_marginLeft="10dp"
                         android:layout_marginRight="10dp"
                         android:layout_weight="1"
-                        android:fontFamily="sans-serif-condensed"
+                        android:textAppearance="?attr/textAppearanceBodyLarge"
                         android:gravity="center_horizontal"
                         android:maxLines="2"
                         android:text="" />
@@ -277,7 +278,7 @@
                     android:layout_marginLeft="10dp"
                     android:layout_marginTop="10dp"
                     android:layout_marginRight="10dp"
-                    android:background="@android:color/darker_gray" />
+                    android:background="?attr/colorOutlineVariant" />
 
 
                 <LinearLayout
@@ -294,7 +295,7 @@
                         android:layout_marginLeft="10dp"
                         android:layout_marginRight="10dp"
                         android:layout_weight="1"
-                        android:fontFamily="sans-serif-condensed"
+                        android:textAppearance="?attr/textAppearanceBodyLarge"
                         android:gravity="center_horizontal"
                         android:maxLines="1"
                         android:text="Root Given   "
@@ -310,7 +311,7 @@
                         android:layout_marginLeft="10dp"
                         android:layout_marginRight="10dp"
                         android:layout_weight="1"
-                        android:fontFamily="sans-serif-condensed"
+                        android:textAppearance="?attr/textAppearanceBodyLarge"
                         android:gravity="center_horizontal"
                         android:maxLines="1"
                         android:text="" />
@@ -324,7 +325,7 @@
                     android:layout_marginLeft="10dp"
                     android:layout_marginTop="10dp"
                     android:layout_marginRight="10dp"
-                    android:background="@android:color/darker_gray" />
+                    android:background="?attr/colorOutlineVariant" />
 
 
                 <LinearLayout
@@ -342,7 +343,7 @@
                         android:layout_marginLeft="10dp"
                         android:layout_marginRight="10dp"
                         android:layout_weight="1"
-                        android:fontFamily="sans-serif-condensed"
+                        android:textAppearance="?attr/textAppearanceBodyLarge"
                         android:gravity="center_horizontal"
                         android:maxLines="2"
                         android:text="Busy Box Installed"
@@ -358,7 +359,7 @@
                         android:layout_marginLeft="10dp"
                         android:layout_marginRight="10dp"
                         android:layout_weight="1"
-                        android:fontFamily="sans-serif-condensed"
+                        android:textAppearance="?attr/textAppearanceBodyLarge"
                         android:gravity="center_horizontal"
                         android:maxLines="2"
                         android:text="" />
@@ -368,7 +369,7 @@
             </LinearLayout>
         </ScrollView>
 
-    </androidx.cardview.widget.CardView>
+    </com.google.android.material.card.MaterialCardView>
 
 </LinearLayout>
 

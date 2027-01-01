@@ -62,6 +62,11 @@
           <option name="screenDensity" value="401" />
           <option name="screenX" value="1080" />
           <option name="screenY" value="2412" />
+          <option name="tags">
+            <list>
+              <option value="deprecated=34" />
+            </list>
+          </option>
         </PersistentDeviceSelectionData>
         <PersistentDeviceSelectionData>
           <option name="api" value="34" />
@@ -204,18 +209,6 @@
           <option name="labId" value="google" />
           <option name="manufacturer" value="TECNO" />
           <option name="name" value="POP 7" />
-          <option name="screenDensity" value="320" />
-          <option name="screenX" value="720" />
-          <option name="screenY" value="1612" />
-        </PersistentDeviceSelectionData>
-        <PersistentDeviceSelectionData>
-          <option name="api" value="33" />
-          <option name="brand" value="TECNO" />
-          <option name="codename" value="TECNO-BG6" />
-          <option name="id" value="TECNO-BG6" />
-          <option name="labId" value="google" />
-          <option name="manufacturer" value="TECNO MOBILE LIMITED" />
-          <option name="name" value="SPARK Go 2024" />
           <option name="screenDensity" value="320" />
           <option name="screenX" value="720" />
           <option name="screenY" value="1612" />

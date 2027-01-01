@@ -1,6 +1,6 @@
 /**
  *
- * Copyright 2018-2025 Bharath Vishal G.
+ * Copyright 2018-2027 Bharath Vishal G.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -19,7 +19,6 @@
 package com.roottools.rootchecker.activities
 
 import android.content.res.Configuration
-import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
 import android.view.View
@@ -119,7 +118,9 @@ class MainActivity : AppCompatActivity(), CoroutineScope by MainScope() {
                 withContext(Dispatchers.Main) {
                     if (rooted) {
                         binding.RootTextDesc.text = Constants.DEVICE_ROOTED
-                        binding.RootTextDesc.setTextColor(Color.parseColor("#00E676"))
+                        binding.RootTextDesc.setTextColor(
+                            getColor(R.color.status_rooted)
+                        )
 
                         binding.DeviceRooted.text = Constants.YES
                         binding.RootPathTextTV.text = RootUtilities.findBinaryLocationPath()

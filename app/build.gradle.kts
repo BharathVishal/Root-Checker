@@ -11,7 +11,7 @@ extensions.configure<ApplicationExtension>  {
     namespace = "com.roottools.rootchecker"
     compileSdk {
         version = release(37) {
-            minorApiLevel = 1
+            minorApiLevel = 2
         }
     }
     defaultConfig {
@@ -19,10 +19,10 @@ extensions.configure<ApplicationExtension>  {
         vectorDrawables {
             useSupportLibrary = true
         }
-        minSdk = 24
+        minSdk = 25
         targetSdk = 37
-        versionCode = 141
-        versionName = "5.7"
+        versionCode = 145
+        versionName = "5.8"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildFeatures {

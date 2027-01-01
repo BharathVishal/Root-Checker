@@ -1,6 +1,6 @@
 /**
  *
- * Copyright 2018-2025 Bharath Vishal G.
+ * Copyright 2018-2027 Bharath Vishal G.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -18,22 +18,26 @@
 
 package com.roottools.rootchecker.activities
 
-import android.annotation.SuppressLint
 import android.content.Context
-import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CornerSize
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -43,6 +47,10 @@ import com.roottools.rootchecker.ConstantsUtilities.Constants
 import com.roottools.rootchecker.ConstantsUtilities.RootUtilities
 import com.roottools.rootchecker.R
 import com.roottools.rootchecker.theme.Material3AppTheme
+import com.roottools.rootchecker.theme.rooted_dark_container
+import com.roottools.rootchecker.theme.rooted_dark_onContainer
+import com.roottools.rootchecker.theme.rooted_light_container
+import com.roottools.rootchecker.theme.rooted_light_onContainer
 import kotlinx.coroutines.*
 
 class MainActivityCompose : ComponentActivity(), CoroutineScope by MainScope() {
@@ -53,8 +61,7 @@ class MainActivityCompose : ComponentActivity(), CoroutineScope by MainScope() {
     private var busyBoxInstalledBool: Boolean = false
 
     private var rootedHeaderTextVal = mutableStateOf("Your device is not Rooted")
-    private val colInt = android.graphics.Color.parseColor("#AD1457")
-    private var rootedHeaderTextColorVal = mutableStateOf(colInt)
+    private var isRootedVal = mutableStateOf(false)
 
     private var rootedTextVal = mutableStateOf("No")
     private var rootPathTextVal = mutableStateOf("No")
@@ -64,9 +71,7 @@ class MainActivityCompose : ComponentActivity(), CoroutineScope by MainScope() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         try {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
-                enableEdgeToEdge()
-            }
+            enableEdgeToEdge()
         } catch (e: Exception) {
             e.printStackTrace()
         }
@@ -85,12 +90,7 @@ class MainActivityCompose : ComponentActivity(), CoroutineScope by MainScope() {
 
         setContent {
             Material3AppTheme {
-                Surface(
-                    modifier = Modifier.fillMaxSize(),
-                    color = MaterialTheme.colorScheme.background
-                ) {
-                    MainViewImplementation()
-                }
+                MainViewImplementation()
             }
         }
 
@@ -110,8 +110,7 @@ class MainActivityCompose : ComponentActivity(), CoroutineScope by MainScope() {
                 withContext(Dispatchers.Main) {
                     if (rooted) {
                         rootedHeaderTextVal.value = Constants.DEVICE_ROOTED
-                        rootedHeaderTextColorVal.value =
-                            android.graphics.Color.parseColor("#00E676")
+                        isRootedVal.value = true
 
                         rootedTextVal.value = Constants.YES
                         rootPathTextVal.value = RootUtilities.findBinaryLocationPath()
@@ -149,12 +148,17 @@ class MainActivityCompose : ComponentActivity(), CoroutineScope by MainScope() {
         }
     }
 
-    @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
     @Composable
     fun MainViewImplementation() {
-        Column {
-            TopAppBarMain()
-            CardViewMain()
+        Scaffold(
+            topBar = { TopAppBarMain() },
+            containerColor = MaterialTheme.colorScheme.surface
+        ) { innerPadding ->
+            CardViewMain(
+                Modifier
+                    .verticalScroll(rememberScrollState())
+                    .padding(innerPadding)
+            )
         }
     }
 
@@ -164,72 +168,99 @@ class MainActivityCompose : ComponentActivity(), CoroutineScope by MainScope() {
     fun TopAppBarMain() {
         TopAppBar(
             title = { Text("Root Checker  - Compose Activity") },
-            colors =
-            TopAppBarDefaults.mediumTopAppBarColors(
-                titleContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+            colors = TopAppBarDefaults.topAppBarColors(
+                titleContentColor = MaterialTheme.colorScheme.onSurface,
                 containerColor = MaterialTheme.colorScheme.surface
             )
         )
     }
 
-    //CardView composable function
-    @Suppress("UNNECESSARY_SAFE_CALL")
+    //Status card followed by the segmented list of root details
     @Composable
-    fun CardViewMain() {
-        Column {
-            Spacer(modifier = Modifier.padding(top = 6.dp))
-            Card(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .wrapContentHeight()
-                    .padding(8.dp),
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceVariant
-                ),
-                shape = RoundedCornerShape(12.dp)
+    fun CardViewMain(modifier: Modifier = Modifier) {
+        Column(
+            modifier = modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+            StatusCard(rootedHeaderTextVal.value, isRootedVal.value)
+
+            val details = listOf(
+                "Device Rooted" to rootedTextVal.value,
+                "Root Available" to rootAvailableOnDeviceVal.value,
+                "Root Path" to rootPathTextVal.value,
+                "Root Given" to rootGivenTextVal.value,
+                "Busy Box Installed" to busyBoxInstalledVal.value
+            )
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                details.forEachIndexed { index, (description, value) ->
+                    RowComponentInCard(
+                        strDesc = description,
+                        mutableVal = value,
+                        isFirst = index == 0,
+                        isLast = index == details.lastIndex
+                    )
+                }
+            }
+        }
+    }
+
+    //Prominent card whose colors follow the root status
+    @OptIn(ExperimentalMaterial3ExpressiveApi::class)
+    @Composable
+    fun StatusCard(status: String, isRooted: Boolean) {
+        val colors = MaterialTheme.colorScheme
+        val darkTheme = isSystemInDarkTheme()
+        val rootedContainer = if (darkTheme) rooted_dark_container else rooted_light_container
+        val rootedContent = if (darkTheme) rooted_dark_onContainer else rooted_light_onContainer
+        val colorSpec = MaterialTheme.motionScheme.defaultEffectsSpec<Color>()
+        val containerColor by animateColorAsState(
+            targetValue = if (isRooted) rootedContainer else colors.errorContainer,
+            animationSpec = colorSpec,
+            label = "statusContainerColor"
+        )
+        val contentColor by animateColorAsState(
+            targetValue = if (isRooted) rootedContent else colors.onErrorContainer,
+            animationSpec = colorSpec,
+            label = "statusContentColor"
+        )
+
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = MaterialTheme.shapes.extraLarge,
+            color = containerColor,
+            contentColor = contentColor
+        ) {
+            Column(
+                modifier = Modifier.padding(24.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                Column(
-                    modifier = Modifier
-                        .padding(16.dp)
-                        .fillMaxWidth()
-                        .wrapContentHeight(),
-                    verticalArrangement = Arrangement.Top,
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                )
-                {
-                    //Root Image logo composable function
-                    ImageLogo()
-                    TextHeader()
-
-                    TextHeaderInfo(rootedHeaderTextVal.value, rootedHeaderTextColorVal.value)
-                    RowComponentInCard("Device Rooted", rootedTextVal.value)
-                    Divider(thickness = 0.5.dp)
-                    RowComponentInCard("Root Available", rootAvailableOnDeviceVal.value)
-                    Divider(thickness = 0.5.dp)
-                    RowComponentInCard("Root Path", rootPathTextVal.value)
-                    Divider(thickness = 0.5.dp)
-                    RowComponentInCard("Root Given", rootGivenTextVal.value)
-                    Divider(thickness = 0.5.dp)
-                    RowComponentInCard("Busy Box Installed", busyBoxInstalledVal.value)
-
-                }//end of column
-            }//end of card
-        }//end of outer column
-    }//end of card view main
+                ImageLogo()
+                Spacer(modifier = Modifier.height(12.dp))
+                TextHeader()
+                TextHeaderInfo(status)
+            }
+        }
+    }
 
 
     //Root Image Logo composable function
+    @OptIn(ExperimentalMaterial3ExpressiveApi::class)
     @Composable
     fun ImageLogo() {
-        Image(
-            painter = painterResource(R.drawable.root_act),
-            contentDescription = "Image Logo",
-            modifier = Modifier
-                .requiredHeight(100.dp)
-                .requiredWidth(100.dp)
-                .padding(5.dp)
-
-        )
+        Surface(
+            modifier = Modifier.size(128.dp),
+            shape = MaterialShapes.Cookie9Sided.toShape(),
+            color = MaterialTheme.colorScheme.surface
+        ) {
+            Image(
+                painter = painterResource(R.drawable.root_act),
+                contentDescription = "Image Logo",
+                modifier = Modifier.padding(24.dp),
+                colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.primary)
+            )
+        }
     }
 
     //Root Checker app name Text
@@ -241,49 +272,63 @@ class MainActivityCompose : ComponentActivity(), CoroutineScope by MainScope() {
             modifier = Modifier
                 .padding(5.dp)
                 .fillMaxWidth(),
-            style = MaterialTheme.typography.labelMedium
+            style = MaterialTheme.typography.labelLarge
         )
     }
 
     //Root Info Header text Composable function
+    @OptIn(ExperimentalMaterial3ExpressiveApi::class)
     @Composable
-    fun TextHeaderInfo(mutableVal: String, mutableValCol: Int) {
+    fun TextHeaderInfo(mutableVal: String) {
         Text(
             text = mutableVal,
             textAlign = TextAlign.Center,
             modifier = Modifier
                 .padding(5.dp)
                 .fillMaxWidth(),
-            style = MaterialTheme.typography.bodyLarge,
-            color = Color(mutableValCol)
+            style = MaterialTheme.typography.headlineSmallEmphasized
         )
     }
 
     //Row component composable function for root related info
+    @OptIn(ExperimentalMaterial3ExpressiveApi::class)
     @Composable
-    fun RowComponentInCard(strDesc: String, mutableVal: String) {
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
-        ) {
-            Text(
-                text = strDesc,
-                textAlign = TextAlign.Center,
-                modifier = Modifier
-                    .padding(5.dp)
-                    .fillMaxWidth(),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.primary
-            )
+    fun RowComponentInCard(
+        strDesc: String,
+        mutableVal: String,
+        isFirst: Boolean,
+        isLast: Boolean
+    ) {
+        //Outer corners of the group are large, corners between segments are small
+        val outerCorner: CornerSize = MaterialTheme.shapes.large.topStart
+        val segmentShape = MaterialTheme.shapes.extraSmall
+        val topCorner = if (isFirst) outerCorner else segmentShape.topStart
+        val bottomCorner = if (isLast) outerCorner else segmentShape.bottomStart
 
-            Text(
-                text = mutableVal,
-                textAlign = TextAlign.Center,
-                modifier = Modifier
-                    .padding(5.dp)
-                    .fillMaxWidth(),
-                style = MaterialTheme.typography.bodyMedium,
-            )
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = segmentShape.copy(
+                topStart = topCorner,
+                topEnd = topCorner,
+                bottomEnd = bottomCorner,
+                bottomStart = bottomCorner
+            ),
+            color = MaterialTheme.colorScheme.surfaceContainer
+        ) {
+            Column(
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                Text(
+                    text = strDesc,
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.primary
+                )
+                Text(
+                    text = mutableVal,
+                    style = MaterialTheme.typography.titleMediumEmphasized
+                )
+            }
         }
     }
 

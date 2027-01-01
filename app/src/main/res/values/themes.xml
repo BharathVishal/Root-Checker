@@ -1,6 +1,6 @@
 <resources>
 
-    <style name="AppThemeCustom" parent="Theme.Material3.Light.NoActionBar">
+    <style name="AppThemeCustom" parent="Theme.Material3Expressive.Light.NoActionBar">
         <item name="colorPrimary">@color/md_theme_light_primary</item>
         <item name="colorOnPrimary">@color/md_theme_light_onPrimary</item>
         <item name="colorPrimaryContainer">@color/md_theme_light_primaryContainer</item>
@@ -33,7 +33,7 @@
     </style>
 
 
-    <style name="AppTheme" parent="Theme.Material3.Light.NoActionBar">
+    <style name="AppTheme" parent="Theme.Material3Expressive.DayNight.NoActionBar">
         <item name="colorPrimary">#6200EE</item>
         <item name="colorPrimaryDark">#3700b3</item>
         <item name="colorAccent">#03dac6</item>

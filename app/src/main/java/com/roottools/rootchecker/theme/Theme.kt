@@ -5,10 +5,7 @@ import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalView
-import com.google.accompanist.systemuicontroller.rememberSystemUiController
 
 val LightColorScheme = lightColorScheme(
     primary = md_theme_light_primary,
@@ -38,6 +35,14 @@ val LightColorScheme = lightColorScheme(
     inverseOnSurface = md_theme_light_inverseOnSurface,
     inversePrimary = md_theme_light_inversePrimary,
     surfaceTint = md_theme_light_surfaceTint,
+    outlineVariant = md_theme_light_outlineVariant,
+    surfaceDim = md_theme_light_surfaceDim,
+    surfaceBright = md_theme_light_surfaceBright,
+    surfaceContainerLowest = md_theme_light_surfaceContainerLowest,
+    surfaceContainerLow = md_theme_light_surfaceContainerLow,
+    surfaceContainer = md_theme_light_surfaceContainer,
+    surfaceContainerHigh = md_theme_light_surfaceContainerHigh,
+    surfaceContainerHighest = md_theme_light_surfaceContainerHighest,
 )
 
 
@@ -69,10 +74,18 @@ val DarkColorScheme = darkColorScheme(
     inverseOnSurface = md_theme_dark_inverseOnSurface,
     inversePrimary = md_theme_dark_inversePrimary,
     surfaceTint = md_theme_dark_surfaceTint,
+    outlineVariant = md_theme_dark_outlineVariant,
+    surfaceDim = md_theme_dark_surfaceDim,
+    surfaceBright = md_theme_dark_surfaceBright,
+    surfaceContainerLowest = md_theme_dark_surfaceContainerLowest,
+    surfaceContainerLow = md_theme_dark_surfaceContainerLow,
+    surfaceContainer = md_theme_dark_surfaceContainer,
+    surfaceContainerHigh = md_theme_dark_surfaceContainerHigh,
+    surfaceContainerHighest = md_theme_dark_surfaceContainerHighest,
 )
 
 
-@Suppress("IMPLICIT_CAST_TO_ANY")
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun Material3AppTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
@@ -80,49 +93,20 @@ fun Material3AppTheme(
     dynamicColor: Boolean = true,
     content: @Composable () -> Unit
 ) {
-    val systemUiController = rememberSystemUiController()
     val colorScheme = when {
         dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
             val context = LocalContext.current
-            if (darkTheme) {
-                systemUiController.setStatusBarColor(
-                    color = DarkColorScheme.surface,
-                    darkIcons = false
-                )
-                dynamicDarkColorScheme(context)
-            } else {
-                systemUiController.setStatusBarColor(
-                    color = LightColorScheme.surface,
-                    darkIcons = true
-                )
-                dynamicLightColorScheme(context)
-            }
+            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
         }
-        darkTheme -> {
-            systemUiController.setStatusBarColor(color = DarkColorScheme.surface, darkIcons = false)
-            DarkColorScheme
-        }
-        else -> {
-            systemUiController.setStatusBarColor(
-                color = LightColorScheme.surface,
-                darkIcons = true
-            )
-            LightColorScheme
-        }
-    }
-    val view = LocalView.current
-    if (!view.isInEditMode) {
-        SideEffect {
-            //(view.context as Activity).window.statusBarColor = colorScheme.primary.toArgb()
-            //WindowCompat.getInsetsController((view.context as Activity).window, view).isAppearanceLightStatusBars = darkTheme
-            //ViewCompat.getWindowInsetsController(view)?.isAppearanceLightStatusBars = darkTheme
-        }
+        darkTheme -> DarkColorScheme
+        else -> LightColorScheme
     }
 
-    MaterialTheme(
+    MaterialExpressiveTheme(
         colorScheme = colorScheme,
+        motionScheme = MotionScheme.expressive(),
+        shapes = Shapes,
         typography = Typography,
-        content = content,
-        shapes = Shapes
+        content = content
     )
 }

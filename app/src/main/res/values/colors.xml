@@ -62,4 +62,6 @@
 
     <color name="colorSplashDark">#303030</color>
 
+    <color name="status_rooted">#0A6B2D</color>
+
 </resources>
