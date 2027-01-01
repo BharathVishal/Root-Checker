@@ -45,7 +45,7 @@ Min SDK : 25 | Target SDK : 37 | Gradle : 9.6.0 | Kotlin | Jetpack Compose
 
 
 ### Android Studio Version : 
-Android Studio Rabbit 3 | 2026.2.3
+Android Studio Rabbit 3 | 2026.2.3 Patch 1
 
 
 
